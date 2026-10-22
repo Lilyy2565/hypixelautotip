@@ -99,7 +99,7 @@ public class HypixelAutoTipClient implements ClientModInitializer {
             if (serverInfo != null) {
                 String serverAddress = serverInfo.ip;
 
-                if (serverAddress.contains("hypixel.net")) {
+                if (serverAddress.toLowerCase().contains("hypixel.net")) {
                     isOnHypixel = true;
                     unknownServer = false;
                 } else {
