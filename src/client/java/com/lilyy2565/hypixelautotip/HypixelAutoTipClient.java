@@ -102,11 +102,21 @@ public class HypixelAutoTipClient implements ClientModInitializer {
                 if (serverAddress.toLowerCase().contains("hypixel.net")) {
                     isOnHypixel = true;
                     unknownServer = false;
-                } else {
+                }
+                else if (ConfigManager.config.allowCustomDomains && !ConfigManager.config.customDomains.isEmpty()){
+                    for (String domain : ConfigManager.config.customDomains){
+                        if(serverAddress.toLowerCase().contains(domain)){
+                            isOnHypixel = true;
+                            unknownServer = false;
+                        }
+                    }
+                }
+                else {
                     isOnHypixel = false;
                     unknownServer = false;
                 }
-            } else {
+            } 
+            else {
                 isOnHypixel = false;
                 unknownServer = true;
             }

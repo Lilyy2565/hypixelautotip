@@ -6,6 +6,8 @@ import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class HypixelAutoTipConfigScreen implements ModMenuApi {
@@ -76,6 +78,29 @@ public class HypixelAutoTipConfigScreen implements ModMenuApi {
                     .setSelections(Arrays.asList(ChatColor.values()))
                     .setTooltip(Component.literal("The color of the [AT] prefix in autotip messages."))
                     .setSaveConsumer(newValue -> ConfigManager.config.autoTipPrefixColor = newValue)
+                    .build()
+            );
+
+            // Custom domains catagory
+            var domains = builder.getOrCreateCategory(Component.literal("Custom Domains"));
+
+            // Allow custom domains
+            domains.addEntry(
+                entryBuilder.startBooleanToggle(Component.literal("Allow Custom Domains"),
+                        ConfigManager.config.allowCustomDomains)
+                    .setDefaultValue(false)
+                    .setTooltip(Component.literal("Allow custom domains to be used."))
+                    .setSaveConsumer(newValue -> ConfigManager.config.allowCustomDomains = newValue)
+                    .build()
+            );
+
+            // Custom domain list
+            domains.addEntry(
+                entryBuilder.startStrList(Component.literal("Custom Domain List"),
+                        ConfigManager.config.customDomains)
+                    .setDefaultValue(new ArrayList<>())
+                    .setTooltip(Component.literal("Domains to allow when custom domains are enabled. (Entering base domain covers all subdomains)"))
+                    .setSaveConsumer(newValue -> ConfigManager.config.customDomains = new ArrayList<>(newValue))
                     .build()
             );
 
