@@ -179,8 +179,9 @@ public class HypixelAutoTipClient implements ClientModInitializer {
     public static java.util.List<String> getDebugInfo() {
         java.util.List<String> info = new java.util.ArrayList<>();
         
-        // Add header
-        info.add("§6[Hypixel AutoTip]");
+        // Add header (26.4+ draws its own from the DebugGroup title)
+        //? if <26.4
+        //info.add("§6[Hypixel AutoTip]");
         
         // Server status
         if (unknownServer) {
